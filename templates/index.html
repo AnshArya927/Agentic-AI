@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Weather Agent 🌦️</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <style>
+    body{background:linear-gradient(to right,#e0f7fa,#fff);font-family:'Segoe UI',Tahoma,Verdana,sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding-top:50px}
+    .card{animation:fadeIn .8s ease}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+  </style>
+</head>
+<body>
+  <div class="container" style="max-width:700px">
+    <h1 class="text-center text-primary mb-4">🌤️ Real‑Time Weather Agent</h1>
+
+    <form method="POST" class="d-flex gap-2 mb-5">
+      <input type="text" name="city" class="form-control form-control-lg" placeholder="Enter city…" required>
+      <button class="btn btn-primary btn-lg">Check</button>
+    </form>
+
+    {% if raw %}
+      <!-- Structured layout if we parsed OK -->
+      {% if city %}
+        <h4 class="mb-3">📍 <strong>{{ city }}</strong></h4>
+
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <p><strong>🌧️ Condition:</strong> {{ condition }}</p>
+            <p><strong>🌡️ Temperature:</strong> {{ temp }} °C</p>
+            {% if wind %}<p><strong>💨 Wind:</strong> {{ wind }} m/s</p>{% endif %}
+
+            {% if warning %}
+              <div class="alert alert-danger mt-3" role="alert">⚠️ {{ warning }}</div>
+            {% endif %}
+            {% if rec %}
+              <div class="alert alert-info mt-2" role="alert">✅ {{ rec }}</div>
+            {% endif %}
+            {% if saved %}
+              <div class="text-muted fst-italic mt-3">📁 {{ saved }}</div>
+            {% endif %}
+          </div>
+        </div>
+      {% else %}
+        <!-- Fallback: show raw text nicely -->
+        <div class="card shadow-sm">
+          <div class="card-body" style="white-space:pre-wrap">{{ raw }}</div>
+        </div>
+      {% endif %}
+    {% endif %}
+  </div>
+</body>
+</html>
